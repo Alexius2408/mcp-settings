@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- Fix: Tailscale Funnel hung while connecting (no DNS and blocked sockets on Android). It now connects in about a second.
+
 ## 1.0.2
 
 - Fix: Tailscale Funnel still couldn't connect on Android. It now uses Tailscale's own Android support (network, DNS, certificates).
