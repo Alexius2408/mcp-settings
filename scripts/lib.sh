@@ -573,7 +573,24 @@ open_url() {
 # Termux add-on apps (Termux:API, Termux:Boot): found, downloaded and
 # installed for you. They must come from the same place as Termux itself.
 
-app_installed() { local l; l=$(pm list packages "$1" 2>/dev/null || true); printf "%s\n" "$l" | grep -qx "package:$1"; }
+# app_installed com.example → 0 if installed. On some phones "pm" fails when
+# Termux is in the foreground ("Failed transaction"); then we try again
+# without a terminal, and in the end just ask.
+app_installed() {
+	local l i
+	for i in 1 2 3; do
+		l=$(pm list packages "$1" </dev/null 2>&1 || true)
+		case $l in *"package:"*) break ;; esac
+		case $l in *Failure* | *Exception* | *rror*) sleep 1 ;; *) break ;; esac
+	done
+	case $l in
+	*Failure* | *Exception*)
+		yes_no "Is the app $1 installed on this phone?" Y
+		return
+		;;
+	esac
+	printf '%s\n' "$l" | grep -qx "package:$1"
+}
 
 shizuku_ok() {
 	[ -x "$BIN/rish" ] || return 1
