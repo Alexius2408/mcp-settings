@@ -66,10 +66,6 @@ A small website that only your phone can open (`http://127.0.0.1:8765/`). There 
 
 It checks for new versions once a day and shows a notification when there is one. If an update doesn't start, the old version comes back by itself.
 
-## Screenshots
-
-Coming soon.
-
 ## Updates
 
 The settings app shows a notification when there is a new version. Tap **Install**, or use **System → Install updates** in the settings app. Your settings stay.
