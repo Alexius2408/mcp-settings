@@ -1,0 +1,110 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# amcp-tool – small helpers for the settings app buttons of the Android MCPs.
+#
+#   amcp-tool shizuku           how to install Shizuku (opens the download page)
+#   amcp-tool shizuku-finish    copies Shizuku's rish files to ~/bin and tests them
+#   amcp-tool shizuku-status    does Shizuku work right now?
+#   amcp-tool logout <name>     signs Claude out of one connector (e.g. phone-mcp)
+set -euo pipefail
+
+export PREFIX=${PREFIX:-/data/data/com.termux/files/usr}
+export HOME=${HOME:-/data/data/com.termux/files/home}
+export SVDIR=${SVDIR:-$PREFIX/var/service}
+case ":${PATH:-}:" in *":$PREFIX/bin:"*) ;; *) export PATH="$PREFIX/bin${PATH:+:$PATH}" ;; esac
+
+RISH=$HOME/bin/rish
+
+shizuku_ok() { [ -x "$RISH" ] && timeout 20 "$RISH" -c 'id -u' 2>&1 | grep -qE '^(2000|0)$'; }
+
+case ${1:-} in
+shizuku)
+	termux-open-url "https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api" >/dev/null 2>&1 || true
+	cat <<'EOF'
+Shizuku lets the connectors do things a normal app can't (for example
+switching Wi-Fi or reading per-app storage). It's free and open source.
+
+1. Install Shizuku. The Play Store page just opened.
+   No Play Store? Get it from https://github.com/RikkaApps/Shizuku/releases
+2. Open Shizuku → "Start via Wireless debugging" and follow the pairing steps.
+   (After every phone restart you have to start Shizuku again this way.)
+3. In Shizuku: "Use Shizuku in terminal apps" → "Export files" →
+   pick your Download folder.
+4. Allow Termux to see your files once, if you never did: run
+   termux-setup-storage in Termux and tap Allow.
+5. Come back here and tap "Finish Shizuku setup".
+EOF
+	;;
+shizuku-finish)
+	src=
+	for d in "$HOME/storage/downloads" "$HOME/storage/shared/Download" "$HOME/storage/shared/Documents" /storage/emulated/0/Download /storage/emulated/0/Documents; do
+		if [ -f "$d/rish" ] && [ -f "$d/rish_shizuku.dex" ]; then
+			src=$d
+			break
+		fi
+	done
+	[ -n "$src" ] || {
+		echo "Couldn't find the files rish and rish_shizuku.dex in Download or Documents."
+		echo "Export them in Shizuku (\"Use Shizuku in terminal apps\" → \"Export files\"), and run termux-setup-storage once."
+		exit 1
+	}
+	mkdir -p "$HOME/bin"
+	sed 's/RISH_APPLICATION_ID="PKG"/RISH_APPLICATION_ID="com.termux"/' "$src/rish" >"$HOME/bin/rish.new"
+	cp "$src/rish_shizuku.dex" "$HOME/bin/rish_shizuku.dex.new"
+	chmod 700 "$HOME/bin/rish.new"
+	mv -f "$HOME/bin/rish.new" "$RISH"
+	chmod 600 "$HOME/bin/rish_shizuku.dex" 2>/dev/null || true
+	mv -f "$HOME/bin/rish_shizuku.dex.new" "$HOME/bin/rish_shizuku.dex"
+	chmod 400 "$HOME/bin/rish_shizuku.dex" # Android refuses dex files others can write
+	echo "Copied rish from $src."
+	if shizuku_ok; then
+		echo "SHIZUKU-OK: Shizuku works. The connectors can use it now."
+	else
+		echo "The files are in place, but Shizuku doesn't answer. Is Shizuku started (Wireless debugging)?"
+		echo "If Shizuku asks whether Termux may use it, tap Allow, then check again."
+		exit 1
+	fi
+	;;
+shizuku-status)
+	if [ ! -x "$RISH" ]; then
+		echo "Shizuku is not set up (no ~/bin/rish). Use \"Install Shizuku\"."
+		exit 1
+	fi
+	if shizuku_ok; then
+		echo "Shizuku works."
+	else
+		echo "Shizuku doesn't answer. After a phone restart, start it again in the Shizuku app (Wireless debugging)."
+		exit 1
+	fi
+	;;
+untis)
+	case ${2:-} in check-login | today) ;; *) echo "usage: amcp-tool untis check-login|today"; exit 2 ;; esac
+	set -a
+	. "$HOME/.config/untis-mcp/env"
+	set +a
+	exec "$HOME/bin/untis-mcp" "$2"
+	;;
+logout)
+	name=${2:-}
+	[[ $name =~ ^[a-z0-9-]+$ ]] || {
+		echo "usage: amcp-tool logout <name>"
+		exit 2
+	}
+	sfx=
+	[ -f "$HOME/.config/amcp/test-mode" ] && sfx=-test
+	env=$HOME/.config/$name-gate/env
+	data=$(sed -n 's/^DATA_PATH="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$env" 2>/dev/null | tail -n 1)
+	[ -n "$data" ] && [ -d "$data" ] || {
+		echo "No login gate for $name found."
+		exit 1
+	}
+	sv down "$SVDIR/$name-gate$sfx" >/dev/null 2>&1 || true
+	rm -f "$data/private_key.pem" "$data/secret"
+	sv up "$SVDIR/$name-gate$sfx" >/dev/null 2>&1 || true
+	sleep 3
+	echo "LOGOUT-OK: every login for $name is gone. Claude needs the password again next time."
+	;;
+*)
+	sed -n '2,8s/^# \{0,1\}//p' "$0"
+	exit 2
+	;;
+esac

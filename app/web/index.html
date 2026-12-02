@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
+<title>Settings</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/app.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <nav class="tabs" id="tabs" aria-label="Categories">
+      <a href="#" data-cat="status">Status</a>
+      <a href="#" data-cat="settings">Settings</a>
+      <a href="#" data-cat="logs">Logs</a>
+      <a href="#" data-cat="security">Security</a>
+    </nav>
+    <button type="button" class="toggle" id="toggle" aria-controls="sidebar" aria-expanded="true" aria-label="Show or hide the app list">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+  </header>
+  <main id="main" tabindex="-1"><p class="muted">Loading…</p></main>
+  <aside class="sidebar" id="sidebar" aria-label="Connectors">
+    <ul class="connectors" id="connectors"></ul>
+    <div class="sidebar-foot">
+      <button type="button" id="logout" class="plain">Sign out</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <form id="confirm-form" method="dialog">
+    <h2 id="confirm-title">Confirm with your password</h2>
+    <p id="confirm-text" class="muted"></p>
+    <label>Username <input type="text" name="username" autocomplete="username" value="settings" readonly></label>
+    <label>Password <input type="password" name="password" id="confirm-password" autocomplete="current-password" required></label>
+    <p id="confirm-error" class="error" hidden></p>
+    <div class="row">
+      <button type="button" id="confirm-cancel">Cancel</button>
+      <button type="submit" class="primary">Confirm</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

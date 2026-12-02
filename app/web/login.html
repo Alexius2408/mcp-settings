@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121212">
+<title>Sign in · Settings</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/app.css">
+<script type="module" src="/login.js"></script>
+</head>
+<body class="login-page">
+<main class="login">
+  <h1>Settings</h1>
+  <p class="muted">Your Claude connectors on this phone.</p>
+  <form method="post" action="/login" id="login-form">
+    <label>Username <input type="text" name="username" id="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Password <input type="password" name="password" id="password" autocomplete="current-password" required></label>
+    <p class="error" id="msg" hidden></p>
+    <button type="submit" class="primary">Sign in</button>
+  </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "id": "system",
+  "name": "System",
+  "short": "SY",
+  "order": 90,
+  "description": "The settings app itself and updates for everything you installed.",
+  "services": [
+    { "name": "mcp-settings@SFX@", "label": "Settings app", "self": true }
+  ],
+  "actions": [
+    {
+      "id": "versions",
+      "label": "Installed versions",
+      "help": "What is installed and which version.",
+      "category": "status",
+      "command": ["~/bin/mcp-settings", "update", "list"]
+    },
+    {
+      "id": "update-check",
+      "label": "Check for updates",
+      "help": "Asks GitHub for new versions. The app also checks once a day and shows a notification.",
+      "category": "status",
+      "command": ["~/bin/mcp-settings", "update", "check"],
+      "timeout": 120
+    },
+    {
+      "id": "update-install",
+      "label": "Install updates",
+      "help": "Installs every new version. Your settings stay. If something doesn't start, the old version comes back.",
+      "category": "security",
+      "command": ["~/bin/mcp-settings", "update", "install", "all"],
+      "confirm": true,
+      "timeout": 1800
+    }
+  ]
+}
