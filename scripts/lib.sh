@@ -573,7 +573,7 @@ open_url() {
 # Termux add-on apps (Termux:API, Termux:Boot): found, downloaded and
 # installed for you. They must come from the same place as Termux itself.
 
-app_installed() { pm list packages "$1" 2>/dev/null | grep -qx "package:$1"; }
+app_installed() { local l; l=$(pm list packages "$1" 2>/dev/null || true); printf "%s\n" "$l" | grep -qx "package:$1"; }
 
 shizuku_ok() { [ -x "$BIN/rish" ] && timeout 20 "$BIN/rish" -c 'id -u' 2>&1 | grep -qE '^(2000|0)$'; }
 
