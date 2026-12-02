@@ -12,6 +12,26 @@ export HOME=${HOME:-/data/data/com.termux/files/home}
 export SVDIR=${SVDIR:-$PREFIX/var/service}
 case ":${PATH:-}:" in *":$PREFIX/bin:"*) ;; *) export PATH="$PREFIX/bin${PATH:+:$PATH}" ;; esac
 
+# Buttons of the settings app run with a small environment. rish (Shizuku)
+# needs Android's variables (BOOTCLASSPATH, ANDROID_* …): copy them from
+# another Termux process.
+android_env() {
+	[ -n "${BOOTCLASSPATH:-}" ] && return
+	local pid line
+	for pid in $(pgrep -u "$(id -u)" 2>/dev/null); do
+		[ -r "/proc/$pid/environ" ] || continue
+		tr '\0' '\n' <"/proc/$pid/environ" 2>/dev/null | grep -q '^BOOTCLASSPATH=' || continue
+		while IFS= read -r line; do
+			case $line in
+			BOOTCLASSPATH=* | DEX2OATBOOTCLASSPATH=* | SYSTEMSERVERCLASSPATH=* | ANDROID_*=*) export "$line" ;;
+			esac
+		done < <(tr '\0' '\n' <"/proc/$pid/environ")
+		return
+	done
+}
+android_env
+
+
 RISH=$HOME/bin/rish
 
 shizuku_ok() {
