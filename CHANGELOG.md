@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Fix: Tailscale Funnel couldn't connect ("netlinkrib: permission denied"), because the GitHub build can't list the phone's network interfaces the normal way.
+- The installer asks again when the settings password is wrong.
+
 ## 1.0.0
 
 - First public version: settings app, login gate, Tailscale Funnel, installer, daily update check.
