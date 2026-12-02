@@ -41,7 +41,7 @@ EOF
 	;;
 shizuku-finish)
 	src=
-	for d in /storage/emulated/0/Download /storage/emulated/0/Documents /storage/emulated/0 /storage/emulated/0/*/; do
+	for d in /storage/emulated/0/Download /storage/emulated/0/Documents /storage/emulated/0 /storage/emulated/0/*/ /storage/emulated/0/*/*/; do
 		d=${d%/}
 		if [ -f "$d/rish" ] && [ -f "$d/rish_shizuku.dex" ]; then
 			src=$d
