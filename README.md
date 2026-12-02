@@ -61,6 +61,7 @@ A small website that only your phone can open (`http://127.0.0.1:8765/`). There 
 
 - start, stop and restart every connector
 - change what each connector is allowed to do
+- change how long Claude stays logged in (default 3 years) and the login password
 - read the logs
 - install updates
 

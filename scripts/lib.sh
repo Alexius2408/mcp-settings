@@ -506,15 +506,39 @@ gate_password() {
 	printf -v "$__var" '%s' "$a"
 }
 
+# ask_login_days VAR → how many days Claude's login stays valid
+ask_login_days() {
+	local __var=$1 a
+	if ! interactive; then
+		printf -v "$__var" '%s' 1095
+		return
+	fi
+	say ""
+	say "How long should Claude stay logged in before it needs the password again?"
+	say "  ${B}1${N} 1 day   ${B}2${N} 30 days   ${B}3${N} 1 year   ${B}4${N} 3 years (recommended – Claude often can't renew a login by itself)"
+	say "  ${D}You can change this any time in the settings app.${N}"
+	while :; do
+		ask a "1-4, or a number of days (1-3650)" "4"
+		case $a in
+		1) a=1 ;; 2) a=30 ;; 3) a=365 ;; 4) a=1095 ;;
+		*d) a=${a%d} ;;
+		esac
+		[[ $a =~ ^[0-9]+$ ]] && [ "$a" -ge 1 ] && [ "$a" -le 3650 ] && break
+		warn "Please type 1-4 or a number of days between 1 and 3650."
+	done
+	printf -v "$__var" '%s' "$a"
+}
+
 # setup_gate name mcpport gateport tlsport address password token
 #   writes ~/.config/<name>-gate/env and the service <name>-gate
 setup_gate() {
-	local name=$1 mport=$2 gport=$3 tport=$4 addr=$5 pw=$6 token=$7
+	local name=$1 mport=$2 gport=$3 tport=$4 addr=$5 pw=$6 token=$7 days=${8:-1095}
 	local env=$HOME/.config/$name-gate/env
 	write_env "$env" \
 		"LISTEN=127.0.0.1:$gport" "TLS_LISTEN=127.0.0.1:$tport" "NO_AUTO_TLS=true" \
 		"EXTERNAL_URL=$addr" "DATA_PATH=$HOME/.local/state/$name-gate" \
-		"PASSWORD=$pw" "PROXY_BEARER_TOKEN=$token" "TRUSTED_PROXIES=127.0.0.1/32"
+		"PASSWORD=$pw" "PROXY_BEARER_TOKEN=$token" "TRUSTED_PROXIES=127.0.0.1/32" \
+		"MCP_GATE_LOGIN_DAYS=$days"
 	mkdir -p "$HOME/.local/state/$name-gate"
 	chmod 700 "$HOME/.local/state/$name-gate"
 	make_service "$name-gate$SFX" "$BIN/mcp-gate http://127.0.0.1:$mport" "$env"

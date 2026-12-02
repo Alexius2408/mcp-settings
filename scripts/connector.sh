@@ -110,7 +110,9 @@ connector_main() {
 	conf_set "$NAME" ADDRESS "$addr"
 
 	gate_password pw
-	setup_gate "$NAME" "$mport" "$gport" "$tport" "$addr" "$pw" "$TOKEN"
+	local days
+	ask_login_days days
+	setup_gate "$NAME" "$mport" "$gport" "$tport" "$addr" "$pw" "$TOKEN" "$days"
 	pw=
 	start_service "$NAME-gate$SFX" || die "The login gate doesn't start (see above)."
 	setup_funnel_service "$NAME" "$host" "$gport"
