@@ -89,7 +89,7 @@ func (p Paths) commandEnv() []string {
 		lang = "en_US.UTF-8"
 	}
 
-	return []string{
+	env := []string{
 		"HOME=" + p.Home,
 		"PREFIX=" + p.Prefix,
 		"SVDIR=" + p.SVDir,
@@ -99,6 +99,8 @@ func (p Paths) commandEnv() []string {
 			filepath.Join(p.Prefix, "bin"), filepath.Join(p.Home, "bin"), "/system/bin",
 		}, ":"),
 	}
+
+	return append(env, androidEnv()...)
 }
 
 // displayCommand shows a command the short way Termux users know it:

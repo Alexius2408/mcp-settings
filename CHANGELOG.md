@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- Fix: buttons in the settings app that send notifications or use Shizuku did nothing (Android variables were missing).
+
 ## 1.0.3
 
 - Fix: Tailscale Funnel hung while connecting (no DNS and blocked sockets on Android). It now connects in about a second.
