@@ -381,9 +381,19 @@ tailscale_account() {
 	say "Claude runs in the cloud, so it needs a way to reach your phone. Tailscale Funnel gives your"
 	say "connector a safe https address. Only the login page is public; everything else needs your password."
 	say ""
-	say "${B}1. Make a free account${N} (Google, Microsoft, GitHub or e-mail)."
-	open_url "https://login.tailscale.com/start"
-	enter "Sign up or log in until you see the Tailscale admin page"
+	if yes_no "Do you already have a Tailscale account?" N; then
+		ok "Then we skip making one"
+		if yes_no "Did you already turn on HTTPS and Funnel in it (for example for another connector)?" N; then
+			mkdir -p "$CONF"
+			touch "$CONF/tailscale.done"
+			ok "Tailscale is ready"
+			return
+		fi
+	else
+		say "${B}1. Make a free account${N} (Google, Microsoft, GitHub or e-mail)."
+		open_url "https://login.tailscale.com/start"
+		enter "Sign up or log in until you see the Tailscale admin page"
+	fi
 	say ""
 	say "${B}2. Turn on HTTPS.${N} On the page that opens: scroll down to ${B}HTTPS Certificates${N} and tap ${B}Enable HTTPS${N}."
 	say "   MagicDNS (same page, at the top) must be on too. It is on by default."
