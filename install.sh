@@ -166,7 +166,9 @@ else
 		"$BIN/mcp-settings" new-password </dev/tty
 		enter "Save the password in your password manager"
 	else
-		"$BIN/mcp-settings" set-password </dev/tty
+		until "$BIN/mcp-settings" set-password </dev/tty; do
+			warn "That didn't work (see the message above). Please try again."
+		done
 	fi
 
 	fetch_file "$REPO" main connectors/system/connector.json "$work/system.json"
