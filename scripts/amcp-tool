@@ -14,7 +14,12 @@ case ":${PATH:-}:" in *":$PREFIX/bin:"*) ;; *) export PATH="$PREFIX/bin${PATH:+:
 
 RISH=$HOME/bin/rish
 
-shizuku_ok() { [ -x "$RISH" ] && timeout 20 "$RISH" -c 'id -u' 2>&1 | grep -qE '^(2000|0)$'; }
+shizuku_ok() {
+	[ -x "$RISH" ] || return 1
+	local out
+	out=$(timeout 20 "$RISH" -c 'id -u' 2>&1 || true)
+	printf '%s\n' "$out" | grep -qE '^(2000|0)$'
+}
 
 case ${1:-} in
 shizuku)

@@ -26,12 +26,20 @@ shizuku_setup() { # interactive, asked once
 	[ -f "$CONF/shizuku.asked" ] && return
 	step "Shizuku (optional)"
 	say "Some features need ${B}Shizuku${N}: $1"
-	say "Shizuku isn't installed, so these can't run. You can install it any time later with the"
-	say "button ${B}Install Shizuku${N} in the settings app."
 	touch "$CONF/shizuku.asked"
-	yes_no "Install Shizuku now?" N || return 0
-	"$BIN/amcp-tool" shizuku
-	enter "Do steps 1–4 above"
+	if app_installed moe.shizuku.privileged.api; then
+		say "Shizuku is installed, but Termux can't use it yet."
+		yes_no "Connect it now?" Y || return 0
+		say "In Shizuku: start it (Wireless debugging) → \"Use Shizuku in terminal apps\" → \"Export files\" → Download folder."
+		say "Run termux-setup-storage once if Termux can't see your files yet."
+		enter "Export the files"
+	else
+		say "Shizuku isn't installed, so these can't run. You can install it any time later with the"
+		say "button ${B}Install Shizuku${N} in the settings app."
+		yes_no "Install Shizuku now?" N || return 0
+		"$BIN/amcp-tool" shizuku
+		enter "Do steps 1–4 above"
+	fi
 	"$BIN/amcp-tool" shizuku-finish || warn "Shizuku isn't working yet. Use \"Finish Shizuku setup\" in the settings app later."
 }
 

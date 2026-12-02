@@ -575,7 +575,12 @@ open_url() {
 
 app_installed() { local l; l=$(pm list packages "$1" 2>/dev/null || true); printf "%s\n" "$l" | grep -qx "package:$1"; }
 
-shizuku_ok() { [ -x "$BIN/rish" ] && timeout 20 "$BIN/rish" -c 'id -u' 2>&1 | grep -qE '^(2000|0)$'; }
+shizuku_ok() {
+	[ -x "$BIN/rish" ] || return 1
+	local out
+	out=$(timeout 20 "$BIN/rish" -c 'id -u' 2>&1 || true)
+	printf '%s\n' "$out" | grep -qE '^(2000|0)$'
+}
 
 # get_addon com.termux.api termux-api → downloads the matching APK and opens
 # Android's installer (you tap Install)
