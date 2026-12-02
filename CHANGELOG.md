@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Fix: Tailscale Funnel still couldn't connect on Android. It now uses Tailscale's own Android support (network, DNS, certificates).
+
 ## 1.0.1
 
 - Fix: Tailscale Funnel couldn't connect ("netlinkrib: permission denied"), because the GitHub build can't list the phone's network interfaces the normal way.

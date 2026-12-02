@@ -44,7 +44,7 @@ jobs:
           mkdir dist
           (cd app && go build -trimpath -ldflags "-s -w -X main.appVersion=$v" -o ../dist/mcp-settings-android-arm64 .)
           (GOOS= GOARCH= CGO_ENABLED=0 CC= bash funnel/vendor.sh)
-          (cd funnel && go build -mod=vendor -trimpath -ldflags "-s -w -X main.version=$v" -o ../dist/mcp-funnel-android-arm64 .)
+          (cd funnel && GOOS=linux CGO_ENABLED=0 CC= go build -mod=vendor -trimpath -ldflags "-s -w -X main.version=$v" -o ../dist/mcp-funnel-android-arm64 .)
           bash gate/build.sh dist/mcp-gate-android-arm64
           cd dist && sha256sum * > SHA256SUMS && cat SHA256SUMS
 
