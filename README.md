@@ -15,6 +15,8 @@
 
 The settings app and the installer for the Android MCPs: Claude connectors that run in Termux on your phone. No PC, no server, free.
 
+<sub>Built with the help of [Claude Code](https://claude.com/claude-code).</sub>
+
 </div>
 
 ---
@@ -72,10 +74,6 @@ It checks for new versions once a day and shows a notification when there is one
 ## Updates
 
 The settings app shows a notification when there is a new version. Tap **Install**, or use **System → Install updates** in the settings app. Your settings stay.
-
-## Made with Claude Code
-
-I built this together with [Claude Code](https://claude.com/claude-code). I had the idea, decided how it should work and tested everything on my own phone, but a big part of the code was written by Claude.
 
 ## Disclaimer
 
