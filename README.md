@@ -73,6 +73,10 @@ It checks for new versions once a day and shows a notification when there is one
 
 The settings app shows a notification when there is a new version. Tap **Install**, or use **System → Install updates** in the settings app. Your settings stay.
 
+## Made with Claude Code
+
+I built this together with [Claude Code](https://claude.com/claude-code). I had the idea, decided how it should work and tested everything on my own phone, but a big part of the code was written by Claude.
+
 ## Disclaimer
 
 This is an independent project and is **not affiliated with Anthropic, Tailscale or Untis GmbH**.
