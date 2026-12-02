@@ -41,14 +41,15 @@ EOF
 	;;
 shizuku-finish)
 	src=
-	for d in "$HOME/storage/downloads" "$HOME/storage/shared/Download" "$HOME/storage/shared/Documents" /storage/emulated/0/Download /storage/emulated/0/Documents; do
+	for d in /storage/emulated/0/Download /storage/emulated/0/Documents /storage/emulated/0 /storage/emulated/0/*/; do
+		d=${d%/}
 		if [ -f "$d/rish" ] && [ -f "$d/rish_shizuku.dex" ]; then
 			src=$d
 			break
 		fi
 	done
 	[ -n "$src" ] || {
-		echo "Couldn't find the files rish and rish_shizuku.dex in Download or Documents."
+		echo "Couldn't find the files rish and rish_shizuku.dex on the phone (Download, Documents or any folder in the main storage)."
 		echo "Export them in Shizuku (\"Use Shizuku in terminal apps\" → \"Export files\"), and run termux-setup-storage once."
 		exit 1
 	}
