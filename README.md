@@ -55,6 +55,8 @@ After building a few of them for myself, I made them public so you can use them 
 3. **Tailscale Funnel puts the login page online.** It gives your connector an https address like `https://phone-mcp.your-tailnet.ts.net`, so Claude can reach it from the cloud.
 4. **You add the address in Claude.** Settings → Connectors → Add custom connector.
 
+> **Adding it in Claude:** leave everything else (advanced settings, OAuth client ID/secret, headers) empty, just as it is. If it doesn't connect, tap **Connect** again – a new address often needs a moment, so 5 to 10 tries are normal. If it still doesn't work after that, something is broken: check the connector's **Logs** tab in the settings app.
+
 ## The settings app
 
 A small website that only your phone can open (`http://127.0.0.1:8765/`). There you can:

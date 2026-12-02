@@ -566,7 +566,11 @@ claude_steps() { # claude_steps title address
 	say "2. Name: ${B}$1${N}"
 	say "3. URL:  ${B}$url${N}  ${D}(copied)${N}"
 	to_clipboard "$url" || true
-	say "4. Tap ${B}Connect${N} and log in with the password you just saved."
+	say "4. Leave everything else (advanced settings, OAuth client ID/secret, headers) ${B}empty, just as it is${N}."
+	say "5. Tap ${B}Connect${N} and log in with the password you just saved."
+	say "   ${D}A brand-new address often needs a moment: if it doesn't connect, tap Connect again –${N}"
+	say "   ${D}5 to 10 times is normal. If it still doesn't work after that, something is broken:${N}"
+	say "   ${D}check the Logs tab of this connector in the settings app.${N}"
 	open_url "https://claude.ai/settings/connectors"
 }
 open_url() {
