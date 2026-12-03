@@ -274,6 +274,9 @@ need_packages() {
 	[ ${#missing[@]} -eq 0 ] && return
 	step "Installing Termux packages: ${missing[*]}"
 	pkg install -y "${missing[@]}" || die "pkg install failed. Try: pkg update, then run the install command again."
+	# remembered so the uninstaller can offer to remove them again
+	mkdir -p "$CONF"
+	printf '%s\n' "${missing[@]}" >>"$CONF/packages"
 	if [[ " ${missing[*]} " == *" termux-services "* ]]; then
 		warn "termux-services was just installed. Close Termux completely (Exit in the notification), open it again and run the install command once more."
 		exit 0

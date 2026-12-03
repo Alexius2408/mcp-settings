@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.5
+
+- New: uninstall.sh removes the settings app and every connector without leaving anything behind.
+- The installer remembers which Termux packages and Shizuku files it added, so the uninstaller only removes those.
+
 ## 1.0.4
 
 - Fix: buttons in the settings app that send notifications or use Shizuku did nothing (Android variables were missing).

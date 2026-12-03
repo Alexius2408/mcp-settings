@@ -44,6 +44,16 @@ You need:
 - Termux, Termux:API and Termux:Boot (all from F-Droid or all from GitHub, don't mix them)
 - A free [Tailscale](https://tailscale.com) account (the installer shows you how)
 
+## Uninstall
+
+Open Termux and run:
+
+```
+curl -fsSL https://raw.githubusercontent.com/Alexius2408/mcp-settings/main/uninstall.sh | bash
+```
+
+It removes the settings app **and every connector** you installed with it step by step, the same way it was installed: services, programs, settings, logins and logs. At the end it shows you how to remove the connector in Claude and the machine in Tailscale.
+
 ## Why I built this
 
 I wanted Claude to know things about my day, like my timetable or what my phone can do. But I didn't want to rent a server or leave my PC running all day. My phone is on anyway, so why not run the connectors there?

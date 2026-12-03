@@ -73,6 +73,8 @@ shizuku-finish)
 		echo "Export them in Shizuku (\"Use Shizuku in terminal apps\" → \"Export files\"), and run termux-setup-storage once."
 		exit 1
 	}
+	# remembered so the uninstaller only removes rish if we put it there
+	[ -e "$RISH" ] || { mkdir -p "$HOME/.config/amcp"; touch "$HOME/.config/amcp/rish.installed"; }
 	mkdir -p "$HOME/bin"
 	sed 's/RISH_APPLICATION_ID="PKG"/RISH_APPLICATION_ID="com.termux"/' "$src/rish" >"$HOME/bin/rish.new"
 	cp "$src/rish_shizuku.dex" "$HOME/bin/rish_shizuku.dex.new"
