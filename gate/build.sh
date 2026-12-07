@@ -7,7 +7,7 @@
 #   gate/build.sh <output file>      (CC, GOOS, GOARCH, CGO_ENABLED from the caller)
 set -euo pipefail
 
-GATE_VERSION=v2.10.1 # v2.10.2 has a sign-in problem with claude.ai
+GATE_VERSION=v2.10.6 # tested with claude.ai (v2.10.2 had a sign-in problem)
 MOD=github.com/sigbit/mcp-auth-proxy/v2
 OUT=$(realpath -m "$1")
 

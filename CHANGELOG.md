@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6
+
+- Login gate updated to mcp-auth-proxy v2.10.6. It's safer: after the password you now see a short page that shows who wants to connect, and Claude only gets in after you tap **Authorize**. Logins you already have stay valid.
+
 ## 1.0.5
 
 - New: uninstall.sh removes the settings app and every connector without leaving anything behind.
